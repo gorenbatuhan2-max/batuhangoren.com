@@ -28,11 +28,12 @@ export const siteConfig = {
     number: '905387005191',
     href: 'https://wa.me/905387005191?text=Merhaba%2C%20projem%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.',
   },
-  // `streetAddress` Google İşletme Profili'ndeki adres satırıyla harfi harfine aynı
-  // tutulmalı; harita ↔ site eşleşmesi bu metin üzerinden de kuruluyor. Apartman
-  // adı GBP adresinde yok, bu yüzden yalnızca yol tarifinde geçiyor.
+  // `streetAddress` Google Haritalar'ın gösterdiği adresle aynı tutulmalı; harita ↔
+  // site eşleşmesi bu metin üzerinden de kuruluyor. Google yol adını kendi
+  // veritabanından "Gazi Osman Paşa Blv." olarak yazıyor. Apartman adı Google
+  // adresinde yok, bu yüzden yalnızca yol tarifinde geçiyor.
   address: {
-    streetAddress: 'Cumhuriyet Mah. Gaziosmanpaşa Bulvarı No:7/A',
+    streetAddress: 'Cumhuriyet Mah. Gazi Osman Paşa Blv. No:7/A',
     directions: 'Nur Apartmanı — Çevre, Şehircilik Müdürlüğü karşısı, yokuş devamı.',
     postalCode: '46050',
     district: 'Onikişubat',
@@ -56,12 +57,13 @@ export const siteConfig = {
   // Stüdyonun kuruluş yılı — LocalBusiness `foundingDate` ve "kaç yıldır"
   // sorularının cevabı buradan türetiliyor.
   foundingYear: 2019,
-  // DOĞRULANMALI: Google İşletme Profili'ndeki saatlerle birebir aynı olmalı.
-  // Şu an varsayılan ofis saatleri girili; farklıysa burayı düzeltmek yeterli
+  // Google İşletme Profili'ndeki saatlerle birebir aynı (24 Eylül 2026'da
+  // Haritalar'dan okundu). GBP'de saat değişirse burası da güncellenmeli
   // (LocalBusiness `openingHoursSpecification` buradan üretiliyor).
   openingHours: [
-    { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' },
-    { days: ['Saturday'], opens: '10:00', closes: '16:00' },
+    { days: ['Monday', 'Wednesday', 'Thursday', 'Friday'], opens: '11:00', closes: '19:00' },
+    { days: ['Tuesday'], opens: '11:00', closes: '18:00' },
+    { days: ['Saturday'], opens: '12:00', closes: '17:00' },
   ],
   // Stüdyonun fiilen proje yürüttüğü yerleşimler. Yerel arama ve "X ilçesinde
   // mimar" sorularında `areaServed` olarak bildiriliyor.

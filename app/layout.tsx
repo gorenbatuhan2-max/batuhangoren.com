@@ -12,6 +12,7 @@ import {
 } from 'next/font/google'
 import { Toaster } from '@/components/ui/sonner'
 import { CopyGuard } from '@/components/copy-guard'
+import { IletisimIzleme } from '@/components/iletisim-izleme'
 import { IntroLoader } from '@/components/intro-loader'
 import { JsonLd } from '@/components/json-ld'
 import { siteConfig } from '@/lib/site-config'
@@ -176,6 +177,7 @@ export default function RootLayout({
         <IntroLoader />
         <CopyGuard>{children}</CopyGuard>
         <Toaster />
+        <IletisimIzleme />
         {process.env.NODE_ENV === 'production' && <Analytics />}
         {process.env.NODE_ENV === 'production' && (
           <>

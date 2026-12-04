@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { districts, landStatusOptions, provinces } from '@/lib/data'
+import { olayGonder } from '@/lib/analytics'
 import { siteConfig } from '@/lib/site-config'
 import s from './anasayfa.module.css'
 
@@ -29,6 +30,7 @@ export function TeklifFormu({ ozet = false }: { ozet?: boolean }) {
       const veri = await res.json().catch(() => ({}))
       if (!res.ok) throw new Error(veri.error || 'Talebiniz gönderilemedi. Lütfen tekrar deneyin.')
       setDurum('gonderildi')
+      olayGonder('form_gonderimi')
     } catch (hata) {
       setDurum('bos')
       toast.error(hata instanceof Error ? hata.message : 'Talebiniz gönderilemedi.')
